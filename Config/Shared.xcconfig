@@ -1,7 +1,7 @@
 // Settings for every configuration. Debug.xcconfig and Release.xcconfig include this file.
 
 PRODUCT_NAME = Zonewright
-MARKETING_VERSION = 1.0.0
+MARKETING_VERSION = 1.0.1
 // Updates compare this one, so it rises with each release.
 CURRENT_PROJECT_VERSION = $(MARKETING_VERSION)
 

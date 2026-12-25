@@ -3,7 +3,7 @@ import ZoneModel
 
 /// The menu that macOS opens at a green button, and the clicks on the button.
 struct SimulatedGreenMenu {
-  private static let delay = Duration.milliseconds(700)
+  var delay = Duration.milliseconds(700)
 
   /// Where Zonewright keeps the menu from opening.
   private(set) var heldBack: GreenButton?
@@ -15,7 +15,7 @@ struct SimulatedGreenMenu {
 
   /// Once open, the menu stays until the next press.
   var isShown: Bool {
-    began.map { .now - $0 >= Self.delay } ?? false
+    began.map { .now - $0 >= delay } ?? false
   }
 
   mutating func holdBack(_ button: GreenButton?) {
@@ -52,6 +52,13 @@ struct SimulatedGreenMenu {
 }
 
 extension SimulatedDesktop {
+  /// How long the pointer rests on a green button before macOS opens its menu. A test that is not
+  /// about that takes a long one, else it fails on a Mac that is too busy to be in time.
+  public var greenMenuDelay: Duration {
+    get { state.withLock(\.greenMenu.delay) }
+    set { state.withLock { $0.greenMenu.delay = newValue } }
+  }
+
   public func holdBackMenu(of button: GreenButton?) {
     state.withLock { $0.greenMenu.holdBack(button) }
   }

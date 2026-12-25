@@ -269,7 +269,7 @@ struct PaletteTests {
   }
 
   private func settle(_ isDone: () -> Bool) async throws {
-    let deadline = ContinuousClock.now + .seconds(2)
+    let deadline = ContinuousClock.now + .seconds(20)
     while !isDone(), .now < deadline { try await Task.sleep(for: .milliseconds(2)) }
     try #require(isDone())
   }

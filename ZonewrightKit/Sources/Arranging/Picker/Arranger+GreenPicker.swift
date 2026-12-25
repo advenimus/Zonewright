@@ -81,15 +81,12 @@ extension Arranger {
   }
 
   /// A move too small to begin another rest can still take the pointer onto a button. So this asks
-  /// where the pointer is now, and again if it has crept on while the app was answering. Its moves
-  /// over Zonewright's own windows are not heard, so macOS is asked too.
+  /// where the pointer is now, and again if it has crept on while the app was answering.
   private func offerZonesAtRest() async {
     var asked: ScreenPoint?
     repeat {
       try? await Task.sleep(for: Self.restBeforeOffering)
-      let now = await desktop.pointerLocation()
-      guard !Task.isCancelled, let point = now ?? greenButtons.pointer else { return }
-      greenButtons.pointer = point
+      guard !Task.isCancelled, let point = greenButtons.pointer else { return }
       asked = point
       await offerZones(at: point)
     } while !Task.isCancelled && greenPicker == nil && greenButtons.pointer != asked
@@ -100,7 +97,11 @@ extension Arranger {
     guard greenButtons.pressedAt == nil, dividers.drag == nil, palette == nil,
       let button = await desktop.greenButton(at: point), !Task.isCancelled
     else { return }
+    // Moves over Zonewright's own windows are not heard, so macOS is asked too. Both at once, as the
+    // picker has to come before the menu of macOS.
+    async let location = desktop.pointerLocation()
     let snapshot = await desktop.snapshot()
+    let pointer = await location ?? greenButtons.pointer ?? point
     guard !Task.isCancelled, palette == nil, snapshot.access != .none,
       let window = snapshot.windows.first(where: { $0.id == button.window }),
       !library.ignores(window.app),
@@ -108,7 +109,7 @@ extension Arranger {
       let layout = layout(for: display),
       let picker = GreenPicker(
         for: window, button: button.frame, on: display, zones: layout.zones),
-      picker.holds(greenButtons.pointer ?? point)
+      picker.holds(pointer)
     else { return }
     greenPicker = picker
     desktop.holdBackMenu(of: button)
