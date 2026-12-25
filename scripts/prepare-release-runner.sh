@@ -26,7 +26,14 @@ keychain_password="$(openssl rand -hex 24)"
 security create-keychain -p "$keychain_password" "$keychain"
 security set-keychain-settings -lut 7200 "$keychain"
 security unlock-keychain -p "$keychain_password" "$keychain"
-base64 -D <<<"$CERTIFICATE" >"$private/certificate.p12"
+# The key with its certificate, then the certificate above it.
+{
+  read -r with_key
+  read -r above
+} <<<"$CERTIFICATE"
+base64 -D <<<"$with_key" >"$private/certificate.p12"
+base64 -D <<<"$above" >"$private/above.cer"
+security import "$private/above.cer" -k "$keychain" >/dev/null
 security import "$private/certificate.p12" -k "$keychain" -f pkcs12 -P "$CERTIFICATE_PASSWORD" \
   -T /usr/bin/codesign >/dev/null
 rm "$private/certificate.p12"
