@@ -92,6 +92,13 @@ One click on a layout uses it. The pencil opens it in the editor, where you move
 
 Settings are the second tab of the same window. Under Snapping you choose the keys to hold, the gap between windows, and the other ways to snap.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/snapping-dark.png">
+    <img src="docs/images/snapping-light.png" width="860" alt="The Snapping settings: a picture of a window dragged over two zones, sliders for the highlight, the gap and the margin, the two keys to hold, and switches for edges and corners, the green button and dragging from anywhere.">
+  </picture>
+</p>
+
 ## Install
 
 1. Open the [releases page](https://github.com/advenimus/Zonewright/releases) and download the newest `.dmg` file. If the page is empty, the first release is not out yet, and you can build the app yourself as shown below.
