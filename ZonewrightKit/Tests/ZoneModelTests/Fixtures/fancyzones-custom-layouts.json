@@ -1,0 +1,33 @@
+{
+  "custom-layouts": [
+    {
+      "uuid": "{11111111-2222-3333-4444-555555555555}",
+      "name": "Desk",
+      "type": "canvas",
+      "info": {
+        "ref-width": 1920,
+        "ref-height": 1080,
+        "zones": [
+          { "X": 0, "Y": 0, "width": 960, "height": 1080 },
+          { "X": 960, "Y": 540, "width": 960, "height": 540 }
+        ],
+        "sensitivity-radius": 20
+      }
+    },
+    {
+      "uuid": "{66666666-7777-8888-9999-000000000000}",
+      "name": "Wide",
+      "type": "grid",
+      "info": {
+        "rows": 2,
+        "columns": 3,
+        "rows-percentage": [5000, 5000],
+        "columns-percentage": [2500, 5000, 2500],
+        "cell-child-map": [[0, 1, 2], [3, 1, 2]],
+        "show-spacing": true,
+        "spacing": 16,
+        "sensitivity-radius": 20
+      }
+    }
+  ]
+}

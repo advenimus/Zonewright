@@ -1,0 +1,456 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A0000000000000000000001 /* ZonewrightKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000002 /* ZonewrightKit */; };
+		5A0000000000000000000101 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000102 /* KeyboardShortcuts */; };
+		5A0000000000000000000111 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000112 /* Sparkle */; };
+		5A0000000000000000000201 /* DesktopContract in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000202 /* DesktopContract */; };
+		5A0000000000000000000301 /* ZonewrightKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000302 /* ZonewrightKit */; };
+		5A0000000000000000000303 /* DesktopContract in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000304 /* DesktopContract */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A0000000000000000000310 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A0000000000000000000060 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A0000000000000000000250;
+			remoteInfo = FixtureApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5A0000000000000000000010 /* Zonewright.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Zonewright.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000011 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		5A0000000000000000000012 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		5A0000000000000000000013 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		5A0000000000000000000014 /* Local.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.example.xcconfig; sourceTree = "<group>"; };
+		5A0000000000000000000210 /* Zonewright Fixture.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Zonewright Fixture.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000211 /* FixtureApp.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = FixtureApp.xcconfig; sourceTree = "<group>"; };
+		5A0000000000000000000312 /* Zonewright Contract Tests.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Zonewright Contract Tests.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000313 /* ContractHelper.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ContractHelper.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5A0000000000000000000020 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000220 /* FixtureApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FixtureApp;
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000320 /* ContractHelper */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ContractHelper;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A0000000000000000000030 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000001 /* ZonewrightKit in Frameworks */,
+				5A0000000000000000000101 /* KeyboardShortcuts in Frameworks */,
+				5A0000000000000000000111 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000230 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000201 /* DesktopContract in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000330 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000301 /* ZonewrightKit in Frameworks */,
+				5A0000000000000000000303 /* DesktopContract in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A0000000000000000000040 = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000020 /* App */,
+				5A0000000000000000000320 /* ContractHelper */,
+				5A0000000000000000000220 /* FixtureApp */,
+				5A0000000000000000000041 /* Config */,
+				5A0000000000000000000042 /* Products */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+		};
+		5A0000000000000000000041 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000011 /* Shared.xcconfig */,
+				5A0000000000000000000012 /* Debug.xcconfig */,
+				5A0000000000000000000013 /* Release.xcconfig */,
+				5A0000000000000000000014 /* Local.example.xcconfig */,
+				5A0000000000000000000211 /* FixtureApp.xcconfig */,
+				5A0000000000000000000313 /* ContractHelper.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000042 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000010 /* Zonewright.app */,
+				5A0000000000000000000210 /* Zonewright Fixture.app */,
+				5A0000000000000000000312 /* Zonewright Contract Tests.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A0000000000000000000050 /* Zonewright */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A0000000000000000000081 /* Build configuration list for PBXNativeTarget "Zonewright" */;
+			buildPhases = (
+				5A0000000000000000000051 /* Sources */,
+				5A0000000000000000000030 /* Frameworks */,
+				5A0000000000000000000052 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5A0000000000000000000020 /* App */,
+			);
+			name = Zonewright;
+			packageProductDependencies = (
+				5A0000000000000000000002 /* ZonewrightKit */,
+				5A0000000000000000000102 /* KeyboardShortcuts */,
+				5A0000000000000000000112 /* Sparkle */,
+			);
+			productName = Zonewright;
+			productReference = 5A0000000000000000000010 /* Zonewright.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A0000000000000000000250 /* FixtureApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A0000000000000000000281 /* Build configuration list for PBXNativeTarget "FixtureApp" */;
+			buildPhases = (
+				5A0000000000000000000251 /* Sources */,
+				5A0000000000000000000230 /* Frameworks */,
+				5A0000000000000000000252 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5A0000000000000000000220 /* FixtureApp */,
+			);
+			name = FixtureApp;
+			packageProductDependencies = (
+				5A0000000000000000000202 /* DesktopContract */,
+			);
+			productName = FixtureApp;
+			productReference = 5A0000000000000000000210 /* Zonewright Fixture.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A0000000000000000000350 /* ContractHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A0000000000000000000381 /* Build configuration list for PBXNativeTarget "ContractHelper" */;
+			buildPhases = (
+				5A0000000000000000000351 /* Sources */,
+				5A0000000000000000000330 /* Frameworks */,
+				5A0000000000000000000352 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0000000000000000000311 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5A0000000000000000000320 /* ContractHelper */,
+			);
+			name = ContractHelper;
+			packageProductDependencies = (
+				5A0000000000000000000302 /* ZonewrightKit */,
+				5A0000000000000000000304 /* DesktopContract */,
+			);
+			productName = ContractHelper;
+			productReference = 5A0000000000000000000312 /* Zonewright Contract Tests.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A0000000000000000000060 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					5A0000000000000000000050 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					5A0000000000000000000250 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					5A0000000000000000000350 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 5A0000000000000000000080 /* Build configuration list for PBXProject "Zonewright" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5A0000000000000000000040;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5A0000000000000000000003 /* XCLocalSwiftPackageReference "ZonewrightKit" */,
+				5A0000000000000000000103 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+				5A0000000000000000000113 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5A0000000000000000000042 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A0000000000000000000050 /* Zonewright */,
+				5A0000000000000000000250 /* FixtureApp */,
+				5A0000000000000000000350 /* ContractHelper */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A0000000000000000000052 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000252 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000352 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A0000000000000000000051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000251 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000351 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5A0000000000000000000311 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A0000000000000000000250 /* FixtureApp */;
+			targetProxy = 5A0000000000000000000310 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A0000000000000000000070 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000012 /* Debug.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		5A0000000000000000000071 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000013 /* Release.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		5A0000000000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		5A0000000000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		5A0000000000000000000272 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000211 /* FixtureApp.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		5A0000000000000000000273 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000211 /* FixtureApp.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		5A0000000000000000000372 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000313 /* ContractHelper.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		5A0000000000000000000373 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000313 /* ContractHelper.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A0000000000000000000080 /* Build configuration list for PBXProject "Zonewright" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0000000000000000000070 /* Debug */,
+				5A0000000000000000000071 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5A0000000000000000000081 /* Build configuration list for PBXNativeTarget "Zonewright" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0000000000000000000072 /* Debug */,
+				5A0000000000000000000073 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5A0000000000000000000281 /* Build configuration list for PBXNativeTarget "FixtureApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0000000000000000000272 /* Debug */,
+				5A0000000000000000000273 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5A0000000000000000000381 /* Build configuration list for PBXNativeTarget "ContractHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0000000000000000000372 /* Debug */,
+				5A0000000000000000000373 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5A0000000000000000000003 /* XCLocalSwiftPackageReference "ZonewrightKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ZonewrightKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5A0000000000000000000103 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				kind = exactVersion;
+				version = 3.1.0;
+			};
+		};
+		5A0000000000000000000113 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5A0000000000000000000002 /* ZonewrightKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZonewrightKit;
+		};
+		5A0000000000000000000102 /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A0000000000000000000103 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+		5A0000000000000000000112 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A0000000000000000000113 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		5A0000000000000000000302 /* ZonewrightKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZonewrightKit;
+		};
+		5A0000000000000000000202 /* DesktopContract */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesktopContract;
+		};
+		5A0000000000000000000304 /* DesktopContract */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesktopContract;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5A0000000000000000000060 /* Project object */;
+}

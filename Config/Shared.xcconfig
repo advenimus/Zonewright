@@ -1,0 +1,48 @@
+// Settings for every configuration. Debug.xcconfig and Release.xcconfig include this file.
+
+PRODUCT_NAME = Zonewright
+MARKETING_VERSION = 1.0.0
+// Updates compare this one, so it rises with each release.
+CURRENT_PROJECT_VERSION = $(MARKETING_VERSION)
+
+SDKROOT = macosx
+MACOSX_DEPLOYMENT_TARGET = 26.0
+SWIFT_VERSION = 6.0
+
+GENERATE_INFOPLIST_FILE = YES
+// Only the app has keys to add to the generated list.
+INFOPLIST_FILE = $(INFOPLIST_FILE_$(TARGET_NAME))
+INFOPLIST_FILE_Zonewright = Config/Zonewright-Info.plist
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.productivity
+INFOPLIST_KEY_LSUIElement = YES
+ASSETCATALOG_COMPILER_APPICON_NAME = $(APPICON_$(TARGET_NAME))
+APPICON_Zonewright = Zonewright
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+
+ALWAYS_SEARCH_USER_PATHS = NO
+ENABLE_APP_SANDBOX = NO
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+
+// Ad hoc signing: needs no certificate and no team. Config/Local.xcconfig can replace it.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+// iCloud sync needs a team, an entitlement and a profile that allows it. Config/Local.xcconfig can give
+// them. Without them the app has no sync. Only the app itself uses them.
+CODE_SIGN_ENTITLEMENTS = $(CODE_SIGN_ENTITLEMENTS_$(TARGET_NAME))
+CODE_SIGN_ENTITLEMENTS_Zonewright = $(ENTITLEMENTS_FOR_TEAM_$(DEVELOPMENT_TEAM))
+PROVISIONING_PROFILE_SPECIFIER = $(PROVISIONING_PROFILE_SPECIFIER_$(TARGET_NAME))
+PROVISIONING_PROFILE_SPECIFIER_Zonewright =
+// macOS loads Sparkle into a hardened app only if both have the same team. Without a team there is none
+// to compare, so this lets the app off that check.
+ENTITLEMENTS_FOR_TEAM_ = Config/WithoutTeam.entitlements
+
+// The public half of the key that updates are signed with. Config/Local.xcconfig can give it. Without it
+// the app has no updates.
+UPDATE_PUBLIC_KEY =
+
+// scripts/check.sh turns this on for our own code only.
+ZONEWRIGHT_STRICT = NO
+SWIFT_TREAT_WARNINGS_AS_ERRORS = $(ZONEWRIGHT_STRICT)

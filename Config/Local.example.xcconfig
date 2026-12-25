@@ -1,0 +1,19 @@
+// Your own signing. Copy this file to Config/Local.xcconfig, which git ignores, and keep one option.
+// Without it the app is signed ad hoc and macOS asks for access again after each rebuild.
+
+// Option 1: the certificate made by scripts/make-local-certificate.sh
+CODE_SIGN_IDENTITY = Zonewright Local Signing
+
+// Option 2: your Apple developer team
+// DEVELOPMENT_TEAM = YOURTEAMID
+// CODE_SIGN_IDENTITY[config=Debug] = Apple Development
+// CODE_SIGN_IDENTITY[config=Release] = Developer ID Application
+
+// With option 2, iCloud sync in Release builds: a Developer ID profile you made for the app's bundle id
+// with the iCloud key-value storage capability.
+// CODE_SIGN_ENTITLEMENTS_Zonewright[config=Release] = Config/iCloud.entitlements
+// PROVISIONING_PROFILE_SPECIFIER_Zonewright[config=Release] = Your profile name
+
+// With option 2, updates in Release builds: the public half of your update key.
+// docs/making-a-release.md shows how to make one.
+// UPDATE_PUBLIC_KEY[config=Release] = Your public key

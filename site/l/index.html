@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Zonewright layout</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <main>
+    <p class="brand"><img src="icon.svg" alt="" width="20" height="20">Zonewright</p>
+    <div role="status">
+      <h1 id="title" dir="auto">Zonewright layout</h1>
+      <p id="detail">Reading the link…</p>
+    </div>
+    <svg id="picture" viewBox="0 0 160 100" role="img" hidden></svg>
+    <p class="actions">
+      <a id="open" class="button primary" hidden>Open in Zonewright</a>
+      <a id="get" class="button" href="https://github.com/advenimus/Zonewright/releases/latest"
+        rel="noopener noreferrer">Get Zonewright</a>
+    </p>
+    <p class="fine">Zonewright is a free window zone app for macOS 26 and newer. It shows a layout
+      and asks before adding it. The layout is in the part of the link after the #, which your
+      browser does not send to any web server.</p>
+    <noscript><p>Turn on JavaScript to see the layout in this link.</p></noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest something new, or a change to how something works.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Tell what gets in your way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else?
+      description: Other ways you tried, or how another app does it.

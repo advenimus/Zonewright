@@ -1,0 +1,121 @@
+name: Release
+
+# Builds, signs, notarizes and publishes the version in Config/Shared.xcconfig, then offers it to
+# installed copies. Started by hand from the Actions page. docs/making-a-release.md explains it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.ref == 'refs/heads/master' }}
+    # The same as in check.yml.
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    timeout-minutes: 90
+    # Holds the secrets, and waits for the owner's approval.
+    environment: release
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        name: Find the version, and that this commit passed its checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(sed -n 's/^MARKETING_VERSION = //p' Config/Shared.xcconfig)"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::$version is out already. Raise MARKETING_VERSION in Config/Shared.xcconfig."
+            exit 1
+          fi
+          passed="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow check.yml \
+            --commit "$GITHUB_SHA" --status success --json databaseId --jq length)"
+          if [[ "$passed" == 0 ]]; then
+            echo "::error::The Check workflow has not passed on this commit. Wait for it, then start again."
+            exit 1
+          fi
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+      - name: Prepare signing
+        env:
+          CERTIFICATE: ${{ secrets.CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.CERTIFICATE_PASSWORD }}
+          PROFILE: ${{ secrets.PROFILE }}
+          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+          UPDATE_PUBLIC_KEY: ${{ vars.UPDATE_PUBLIC_KEY }}
+        run: scripts/prepare-release-runner.sh
+      - name: Build, sign and notarize
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          scripts/release.sh "$VERSION"
+          cd "build/release/$VERSION"
+          # What crash reports are read with.
+          ditto -c -k --keepParent Zonewright.xcarchive/dSYMs "Zonewright-$VERSION-symbols.zip"
+      - name: Take the keys away
+        if: ${{ always() }}
+        run: rm -rf "$RUNNER_TEMP/release" Config/Local.xcconfig
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            build/release/${{ steps.version.outputs.version }}/*.dmg
+            build/release/${{ steps.version.outputs.version }}/*.zip
+            build/release/${{ steps.version.outputs.version }}/*.xml
+          if-no-files-found: error
+
+  # Each step can run again after a failure further on.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Publish the download and its feed
+        run: |
+          if ! gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release create "v$VERSION" "release/Zonewright-$VERSION.dmg" release/appcast.xml \
+              "release/Zonewright-$VERSION-symbols.zip" --target "$GITHUB_SHA" \
+              --title "Zonewright $VERSION" --notes-file "docs/releases/$VERSION.md"
+          fi
+          # A release made with this token starts no workflow, but this does.
+          gh workflow run pages.yml --ref master
+      - name: Wait until installed copies can see it
+        run: |
+          feed="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/appcast.xml"
+          for _ in {1..60}; do
+            if curl -fsSL "$feed" 2>/dev/null | cmp -s - release/appcast.xml; then
+              echo "$feed offers $VERSION."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::$feed does not offer $VERSION yet. Look at the Pages workflow."
+          exit 1

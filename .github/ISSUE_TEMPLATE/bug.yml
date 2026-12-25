@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in Zonewright does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thanks for the report. Security problems do not belong here. Use the
+        [private form](https://github.com/advenimus/Zonewright/security/advisories/new) for those.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1. Open ...
+        2. Drag ...
+        3. See ...
+  - type: input
+    id: version
+    attributes:
+      label: Zonewright version
+      description: See Settings, under About.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: See About This Mac in the Apple menu.
+    validations:
+      required: true
+  - type: input
+    id: displays
+    attributes:
+      label: Displays
+      description: How many, their sizes, and how they are arranged.
+      placeholder: Built-in display, plus a 27 inch display to the right
+  - type: dropdown
+    id: access
+    attributes:
+      label: Which access does Zonewright have?
+      options:
+        - All apps
+        - Chosen apps
+        - Not sure
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Optional. In Settings, under About, choose Export next to Diagnostics, then drop the zip
+        here. It holds no window titles. Everyone can see what you attach, so look through it first.

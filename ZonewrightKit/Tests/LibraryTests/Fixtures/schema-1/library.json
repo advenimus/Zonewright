@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "deleted": false,
+      "device": "0B6F2C1E-7A53-4C0E-9F0E-1D2C3B4A5968",
+      "id": "5A0E0000-0000-4000-8000-000000000200",
+      "kind": "layout",
+      "modified": "2026-12-23T04:26:40.000Z",
+      "value": {
+        "name": "Halves",
+        "zones": [
+          {
+            "height": 1,
+            "id": "5A0E0000-0000-4000-8000-000000000201",
+            "width": 0.5,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "height": 1,
+            "id": "5A0E0000-0000-4000-8000-000000000202",
+            "width": 0.5,
+            "x": 0.5,
+            "y": 0
+          }
+        ]
+      },
+      "version": 1
+    },
+    {
+      "deleted": false,
+      "device": "0B6F2C1E-7A53-4C0E-9F0E-1D2C3B4A5968",
+      "id": "9C4D8E21-3F6A-4B7C-8D9E-0A1B2C3D4E5F",
+      "kind": "layout",
+      "modified": "2026-12-23T05:00:00.000Z",
+      "value": {
+        "name": "Writing",
+        "zones": [
+          {
+            "height": 1,
+            "id": "1A2B3C4D-5E6F-4A8B-9C0D-1E2F3A4B5C6D",
+            "name": "Draft",
+            "width": 0.6666666666666666,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "height": 0.5,
+            "id": "2B3C4D5E-6F7A-4B9C-8D1E-2F3A4B5C6D7E",
+            "width": 0.33333333333333337,
+            "x": 0.6666666666666666,
+            "y": 0.5
+          }
+        ]
+      },
+      "version": 1
+    },
+    {
+      "deleted": true,
+      "device": "0B6F2C1E-7A53-4C0E-9F0E-1D2C3B4A5968",
+      "id": "5A0E0000-0000-4000-8000-000000000100",
+      "kind": "layout",
+      "modified": "2026-12-23T05:00:00.000Z",
+      "version": 1
+    },
+    {
+      "deleted": false,
+      "device": "0B6F2C1E-7A53-4C0E-9F0E-1D2C3B4A5968",
+      "id": "layouts",
+      "kind": "layoutOrder",
+      "modified": "2026-12-23T05:00:00.000Z",
+      "value": {
+        "ids": [
+          "9C4D8E21-3F6A-4B7C-8D9E-0A1B2C3D4E5F",
+          "5A0E0000-0000-4000-8000-000000000200"
+        ]
+      },
+      "version": 1
+    }
+  ],
+  "schema": 1
+}

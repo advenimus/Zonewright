@@ -1,0 +1,5 @@
+// The app whose windows the contract suite moves.
+
+PRODUCT_NAME = Zonewright Fixture
+PRODUCT_BUNDLE_IDENTIFIER = io.github.advenimus.zonewright.fixture
+INFOPLIST_KEY_LSUIElement = NO

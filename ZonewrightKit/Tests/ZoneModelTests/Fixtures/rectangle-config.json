@@ -1,0 +1,15 @@
+{
+  "bundleId": "com.knollsoft.Rectangle",
+  "version": "94",
+  "defaults": { "gapSize": { "float": 0 }, "launchOnLogin": { "bool": true } },
+  "shortcuts": {
+    "leftHalf": { "keyCode": 123, "modifierFlags": 786432 },
+    "maximize": { "keyCode": 36, "modifierFlags": 786432 },
+    "restore": { "keyCode": 51, "modifierFlags": 1310720 },
+    "nextDisplay": { "keyCode": 124, "modifierFlags": 10223616 },
+    "topLeft": { "keyCode": 32, "modifierFlags": 786432 },
+    "firstTwoThirds": { "keyCode": 14, "modifierFlags": 786432 },
+    "center": { "keyCode": 8, "modifierFlags": 131072 },
+    "larger": { "keyCode": 105, "modifierFlags": 0 }
+  }
+}
