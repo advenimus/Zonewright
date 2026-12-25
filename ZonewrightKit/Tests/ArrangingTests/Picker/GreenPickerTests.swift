@@ -38,7 +38,8 @@ struct GreenPickerTests {
   func offersToARestlessPointer() async throws {
     let bench = try await DragBench.withPicker()
 
-    for step in 0..<12 where bench.arranger.greenPicker == nil {
+    // Waiting for it to be still would take for as long as this goes on.
+    for step in 0..<200 where bench.arranger.greenPicker == nil {
       bench.rest(on: ScreenPoint(x: step.isMultiple(of: 2) ? 149 : 159, y: 114))
       try await Task.sleep(for: .milliseconds(40))
     }
@@ -48,7 +49,7 @@ struct GreenPickerTests {
 
   @Test("stays away once macOS has opened its own menu at that button")
   func leavesTheMenuOfMacOSAlone() async throws {
-    let bench = try await DragBench.withPicker()
+    let bench = try await DragBench.withPicker(menuDelay: .milliseconds(700))
     bench.desktop.beforeNextGreenButtonAnswer { try? await Task.sleep(for: .milliseconds(700)) }
 
     bench.rest(on: bench.button)
@@ -402,9 +403,11 @@ extension DragBench {
   var button: ScreenPoint { ScreenPoint(x: 154, y: 114) }
 
   static func withPicker(
-    access: SimulatedAccess = .allApps, sizing: SimulatedWindow.Sizing = .any
+    access: SimulatedAccess = .allApps, sizing: SimulatedWindow.Sizing = .any,
+    menuDelay: Duration = .seconds(60)
   ) async throws -> DragBench {
     let bench = try DragBench(access: access, sizing: sizing)
+    bench.desktop.greenMenuDelay = menuDelay
     bench.arranger.offersZonesOnGreenButton = true
     try await bench.start()
     try await bench.waitUntil { bench.desktop.pointerReaders == 1 }

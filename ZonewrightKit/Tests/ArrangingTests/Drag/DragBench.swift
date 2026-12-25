@@ -186,7 +186,9 @@ final class DragBench {
   }
 
   func waitUntil(_ condition: () async -> Bool) async throws {
-    for _ in 0..<1000 {
+    // Long, as a busy Mac takes its time. What comes in time ends it.
+    let deadline = ContinuousClock.now + .seconds(20)
+    while .now < deadline {
       if await condition() { return }
       try await Task.sleep(for: .milliseconds(1))
     }

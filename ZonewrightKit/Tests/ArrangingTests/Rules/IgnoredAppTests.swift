@@ -74,7 +74,7 @@ struct IgnoredAppTests {
 
   @Test("offer nothing on their green button")
   func ignoresTheGreenButton() async throws {
-    let bench = try await DragBench.withPicker()
+    let bench = try await DragBench.withPicker(menuDelay: .milliseconds(700))
     try ignoreEditor(on: bench)
 
     bench.rest(on: bench.button)

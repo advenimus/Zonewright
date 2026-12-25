@@ -1,5 +1,6 @@
-// Prints a signing certificate with its private key and the certificate above it, as a base64 PKCS 12
-// file locked with the password in CERTIFICATE_PASSWORD. macOS asks before it lets the key out.
+// Prints two lines of base64: a signing certificate with its private key, as a PKCS 12 file locked with
+// the password in CERTIFICATE_PASSWORD, and the certificate above it, which is public. macOS asks
+// before it lets the key out.
 //
 //   swift scripts/export-certificate.swift <SHA-1 of the certificate> [keychain file]
 import CryptoKit
@@ -49,14 +50,16 @@ for identity in found as! [SecIdentity] {
     "find the certificate above it")
   _ = SecTrustEvaluateWithError(trust!, nil)
   let chain = SecTrustCopyCertificateChain(trust!) as? [SecCertificate] ?? []
-  let items = [identity as Any] + chain.dropFirst().prefix(1).map { $0 as Any }
+  guard let above = chain.dropFirst().first else { stop("The certificate above it is missing.") }
 
   var parameters = SecItemImportExportKeyParameters()
   let passphrase = password as CFString
   parameters.passphrase = Unmanaged.passUnretained(passphrase)
   var file: CFData?
-  check(SecItemExport(items as CFArray, .formatPKCS12, [], &parameters, &file), "export it")
+  check(SecItemExport(identity, .formatPKCS12, [], &parameters, &file), "export it")
+  // Not in that file too, as macOS exports only what is in a keychain, and this may not be.
   print((file! as Data).base64EncodedString())
+  print((SecCertificateCopyData(above) as Data).base64EncodedString())
   exit(0)
 }
 stop("The keychain has no such certificate with its private key.")
