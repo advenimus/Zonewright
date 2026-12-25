@@ -14,6 +14,7 @@ struct SpaceOfferTests {
   init() async throws {
     bench = try SpaceBench()
     try bench.library.assign(Layout.halves.id, to: bench.mail, on: bench.main.id)
+    bench.desktop.greenMenuDelay = .seconds(60)
     bench.arranger.offersZonesOnGreenButton = true
     bench.arranger.holdPreview = HoldPreview(isOn: true, delay: 0.2)
     try await bench.start()
