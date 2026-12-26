@@ -8,10 +8,15 @@ extension Library {
 
   /// Saves a changed layout. One that was deleted meanwhile is not brought back.
   public func update(_ layout: Layout) throws(LibraryError) {
-    guard try layouts.with(layout.id) != layout else { return }
+    let original = try layouts.with(layout.id)
+    guard original != layout else { return }
     try changeLayouts { saved, stamp throws(LibraryError) in
-      _ = try saved.layouts.with(layout.id)
-      try saved.put(layout, stamp)
+      let current = try saved.layouts.with(layout.id)
+      // Another copy may have changed the part that this edit left alone.
+      let name = layout.name == original.name ? current.name : layout.name
+      let updated = (layout.zones == original.zones ? current : layout).renamed(name)
+      guard updated != current else { return }
+      try saved.put(updated, stamp)
     }
   }
 

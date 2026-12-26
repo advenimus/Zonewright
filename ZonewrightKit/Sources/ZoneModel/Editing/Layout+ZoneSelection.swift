@@ -12,7 +12,7 @@ extension Layout {
     let index = current.flatMap(ids.firstIndex)
     switch selection {
     case .number(let number):
-      return ids.indices.contains(number - 1) ? ids[number - 1] : nil
+      return number >= 1 && number <= ids.count ? ids[number - 1] : nil
     case .next:
       guard let index else { return ids.first }
       return ids[(index + 1) % ids.count]

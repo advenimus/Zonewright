@@ -38,6 +38,26 @@ struct EditingLimitsTests {
     #expect(zip(tiles, tiles.dropFirst()).allSatisfy { $0.x + $0.width == $1.x })
   }
 
+  @Test("a zone at the smallest imported size can move all the way to the far edge")
+  func movesThinZone() throws {
+    let layout = try sample((0.5, 0.5, 1e-9, 1e-9))
+    let resized = layout.resizingZone(
+      layout.zones[0].id, .bottom, by: FractionalOffset(x: 0, y: 0.1), rules: EditRules())
+    #expect(resized.zones[0].bounds.width == 1e-9)
+    #expect(resized.zones[0].bounds.height > 0.1)
+    let moved = layout.movingZone(
+      layout.zones[0].id, by: FractionalOffset(x: 1, y: 1), rules: EditRules())
+    let bounds = moved.zones[0].bounds
+
+    #expect(bounds.x + bounds.width == 1)
+    #expect(bounds.y + bounds.height == 1)
+    #expect(bounds.width >= 1e-9)
+    #expect(bounds.height >= 1e-9)
+    #expect(
+      try LayoutFile.layouts(in: LayoutFile.data(for: [moved])).first?.zones.first?.bounds == bounds
+    )
+  }
+
   @Test("with no smallest size asked for, a zone still cannot be dragged away to nothing")
   func neverEmpty() throws {
     let rules = EditRules(minimum: FractionalSize(width: 0, height: -1))

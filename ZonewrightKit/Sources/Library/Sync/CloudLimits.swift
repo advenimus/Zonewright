@@ -22,6 +22,10 @@ struct CloudUsage {
   /// What has run out when iCloud itself says that something has, but not what.
   var likelyLimit: StorageLimit { keys < CloudLimits.keys ? .size : .items }
 
+  func makesRoom(_ size: Int, for key: String) -> Bool {
+    size < (sizes[key] ?? 0)
+  }
+
   /// Counts a value in, or returns why there is no room for it. One that takes less than before
   /// always has room.
   mutating func add(_ size: Int, for key: String) -> StorageLimit? {

@@ -140,13 +140,24 @@ public final class CloudSync {
   }
 
   private func send(_ changes: [SyncItem], into usage: inout CloudUsage) throws -> [StorageLimit] {
-    var unsent: [StorageLimit] = []
+    // A smaller replacement can make room even when it is not a deletion.
+    var smaller: [(String, Data)] = []
+    var remaining: [(String, Data)] = []
     for item in changes.sorted(by: SyncItem.goesFirst) {
+      let key = item.key
       let data = try item.data()
-      if let limit = usage.add(data.count, for: item.key) {
+      if usage.makesRoom(data.count, for: key) {
+        smaller.append((key, data))
+      } else {
+        remaining.append((key, data))
+      }
+    }
+    var unsent: [StorageLimit] = []
+    for (key, data) in smaller + remaining {
+      if let limit = usage.add(data.count, for: key) {
         unsent.append(limit)
       } else {
-        cloud.set(data, for: item.key)
+        cloud.set(data, for: key)
       }
     }
     return unsent

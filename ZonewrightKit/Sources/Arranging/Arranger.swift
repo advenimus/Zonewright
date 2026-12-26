@@ -87,8 +87,8 @@ public final class Arranger {
     didSet { if usesSpaceLayouts != oldValue { layoutsDidChange() } }
   }
 
-  /// Whether `onSpaceChange` gets a layout to name.
-  @ObservationIgnored public var showsLayoutNames = true
+  /// Whether `onLayoutToName` gets a layout to name.
+  public var showsLayoutNames = true
 
   /// Hears what came of each window dropped in a zone or at an edge.
   @ObservationIgnored public var onDrop: (Outcome) -> Void = { _ in }
@@ -102,9 +102,9 @@ public final class Arranger {
   /// Hears what came of each new window that a rule or its layout had a zone for.
   @ObservationIgnored public var onNewWindow: (Outcome) -> Void = { _ in }
 
-  /// Hears that a display turned to another Space, with the layout to name there. That is nil when
-  /// neither this Space nor the last has one of its own, in full screen, and when names are off.
-  @ObservationIgnored public var onSpaceChange: (Display, Layout?) -> Void = { _, _ in }
+  /// Hears which layout to name on a display, once it was switched or its Space changed. Nil takes
+  /// away a name that shows there.
+  @ObservationIgnored public var onLayoutToName: (Display, Layout?) -> Void = { _, _ in }
 
   /// Hears that a dragged window would now land in another place than before, for the trackpad's tick.
   @ObservationIgnored public var onNewTarget: () -> Void = {}

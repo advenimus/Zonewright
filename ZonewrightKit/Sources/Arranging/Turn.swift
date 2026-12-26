@@ -26,6 +26,7 @@ final class Turns {
     return Task {
       await previous?.waitUntilOver()
       defer { turn.end() }
+      guard !Task.isCancelled else { return .nothingToDo(.cancelled) }
       return await Turn.$current.withValue(turn) { await work() }
     }
   }

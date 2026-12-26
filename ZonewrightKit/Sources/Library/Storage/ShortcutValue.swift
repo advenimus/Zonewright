@@ -33,7 +33,7 @@ struct ShortcutValue: Codable {
   /// Nil when the value says neither.
   var choice: ShortcutChoice? {
     if unbound == true { return .unbound }
-    guard let keyCode, let modifiers else { return nil }
+    guard let keyCode, UInt16(exactly: keyCode) != nil, let modifiers else { return nil }
     let held = modifiers.reduce(into: KeyModifiers()) { $0.formUnion($1.flag) }
     return .keys(KeyCombo(keyCode: keyCode, modifiers: held))
   }

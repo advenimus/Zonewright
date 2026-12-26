@@ -107,6 +107,22 @@ struct ShortcutBoardTests {
     #expect(board.changes(resetting: "leftHalf") == ["leftHalf": ShortcutChoice?.none])
   }
 
+  @Test("resetting a default clears every choice that would take it")
+  func clearsEveryChoiceOnReset() {
+    let board = board(["moveToZone1": .unbound, "fill": .keys(one), "leftHalf": .keys(one)])
+
+    #expect(
+      board.changes(resetting: "moveToZone1")
+        == ["moveToZone1": ShortcutChoice?.none, "fill": .unbound, "leftHalf": .unbound])
+  }
+
+  @Test("resetting an explicitly chosen default names a choice it would clear")
+  func namesCompetingChoice() {
+    let board = board(["moveToZone1": .keys(one), "leftHalf": .keys(one)])
+
+    #expect(board.owner(ofDefaultFor: "moveToZone1") == "leftHalf")
+  }
+
   @Test("going back to a default of the other set takes it from the action it was given to")
   func resetsInTheOtherSet() {
     let controlCommandOne = KeyCombo(keyCode: 18, modifiers: [.control, .command])

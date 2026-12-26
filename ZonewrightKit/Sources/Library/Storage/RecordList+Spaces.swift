@@ -10,9 +10,13 @@ extension RecordList {
     return Dictionary(uniqueKeysWithValues: saved.map { (SpaceID(rawValue: $0.id), $0.value) })
   }
 
-  mutating func put(
-    spaceLayouts layouts: [String: String], for space: SpaceID, _ stamp: Stamp
+  mutating func assign(
+    _ id: LayoutID?, to space: SpaceID, on display: DisplayID, _ stamp: Stamp
   ) throws(LibraryError) {
+    var layouts = spaceLayouts[space] ?? [:]
+    let layout = id?.rawValue.uuidString
+    guard layouts[display.rawValue] != layout else { return }
+    layouts[display.rawValue] = layout
     if layouts.isEmpty {
       putDeleteMarker(as: .spaceLayouts, id: space.rawValue, stamp)
     } else {

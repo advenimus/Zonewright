@@ -27,7 +27,7 @@ extension Arranger {
     let listed = await desktop.windows(of: apps)
     await moveWindows(&restore, listed, of: apps)
     if scene.opensMissingApps, number == sceneRestores {
-      let missing = apps.subtracting(listed.windows.compactMap(\.app))
+      let missing = apps.subtracting(listed.denied).subtracting(listed.windows.compactMap(\.app))
       let opened = await open(missing, for: &restore)
       await waitForWindows(of: opened, &restore, number)
     }

@@ -21,11 +21,25 @@ extension FractionalRect {
     columns.isClose(to: other.columns) && rows.isClose(to: other.rows)
   }
 
+  // Subtracting two edges can round the smallest legal size down, even at the far edge.
+  private static func edited(_ span: Span) -> (start: Double, length: Double) {
+    guard span.length < tolerance, span.length >= tolerance - Double.ulpOfOne else {
+      return (span.start, span.length)
+    }
+    if 1 - span.start < tolerance {
+      let start = (1 - tolerance).nextDown
+      return (start, 1 - start)
+    }
+    return (span.start, tolerance)
+  }
+
   /// For spans that an edit has already held inside the display.
   init(columns: Span, rows: Span) {
+    let horizontal = Self.edited(columns)
+    let vertical = Self.edited(rows)
     do {
       try self.init(
-        x: columns.start, y: rows.start, width: columns.length, height: rows.length)
+        x: horizontal.start, y: vertical.start, width: horizontal.length, height: vertical.length)
     } catch {
       preconditionFailure("An edit left a zone that does not fit a display: \(error)")
     }

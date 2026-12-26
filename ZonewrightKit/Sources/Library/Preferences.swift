@@ -37,7 +37,7 @@ public struct Preferences {
     nonmutating set { defaults.set(newValue as Any, forKey: Self.usesSpaceLayoutsKey) }
   }
 
-  /// Whether a layout's name shows when a Space brings it. On until turned off.
+  /// Whether a layout's name shows when it changes. On until turned off.
   public var showsLayoutNames: Bool {
     get { isOn(Self.showsLayoutNamesKey) }
     nonmutating set { defaults.set(newValue as Any, forKey: Self.showsLayoutNamesKey) }

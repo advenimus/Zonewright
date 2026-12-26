@@ -64,7 +64,9 @@ extension PreferencesTests {
     #expect(Preferences(defaults: defaults).holdPreview == HoldPreview(isOn: true, delay: 1.2))
   }
 
-  @Test("a delay stays between 0.2 and 1.5 seconds", arguments: [(0.0, 0.2), (9.0, 1.5)])
+  @Test(
+    "a delay stays between 0.2 and 1.5 seconds",
+    arguments: [(0.0, 0.2), (9.0, 1.5), (Double.nan, 0.5)])
   func limitsTheDelay(given: Double, kept: Double) {
     var holdPreview = HoldPreview(isOn: true, delay: given)
     #expect(holdPreview.delay == kept)
@@ -83,7 +85,9 @@ extension PreferencesTests {
     #expect(Preferences(defaults: defaults).focusMode == FocusMode(isOn: true, strength: 0.6))
   }
 
-  @Test("dimming stays between 15 and 85 percent", arguments: [(0.0, 0.15), (1.0, 0.85)])
+  @Test(
+    "dimming stays between 15 and 85 percent",
+    arguments: [(0.0, 0.15), (1.0, 0.85), (Double.nan, 0.45)])
   func limitsTheDimming(given: Double, kept: Double) {
     var focusMode = FocusMode(isOn: true, strength: given)
     #expect(focusMode.strength == kept)

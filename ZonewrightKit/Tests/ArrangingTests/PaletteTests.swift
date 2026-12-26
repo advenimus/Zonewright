@@ -57,6 +57,7 @@ struct PaletteTests {
     #expect(await arranger.perform(.showPalette) == .done)
 
     #expect(await arranger.perform(.moveToZone(9, nil)) == .nothingToDo(.noSuchZone))
+    #expect(await arranger.perform(.moveToZone(Int.min, nil)) == .nothingToDo(.noSuchZone))
     #expect(arranger.palette != nil)
     #expect(await frame(of: window) == startFrame)
 

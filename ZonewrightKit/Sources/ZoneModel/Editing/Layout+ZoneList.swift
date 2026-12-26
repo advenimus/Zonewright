@@ -68,7 +68,7 @@ extension Layout {
   public func renumberingZone(_ id: ZoneID, to number: Int) -> Layout {
     guard let zone = zones.first(where: { $0.id == id }) else { return self }
     var others = zones.filter { $0.id != id }
-    others.insert(zone, at: min(max(number - 1, 0), others.count))
+    others.insert(zone, at: min(max(number, 1) - 1, others.count))
     return replacingZones(others)
   }
 }

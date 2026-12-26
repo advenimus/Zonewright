@@ -14,6 +14,7 @@ struct ZoneSelectionTests {
 
   @Test("a number with no zone selects none")
   func ignoresANumberWithNoZone() {
+    #expect(layout.zone(selecting: .number(.min), from: ids[0]) == nil)
     #expect(layout.zone(selecting: .number(0), from: ids[0]) == nil)
     #expect(layout.zone(selecting: .number(4), from: ids[0]) == nil)
   }

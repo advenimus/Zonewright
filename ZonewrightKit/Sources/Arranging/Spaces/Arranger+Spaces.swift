@@ -87,20 +87,29 @@ extension Arranger {
     }
     let space = spaceWithOwnLayout(on: display)
     return save { () throws(LibraryError) in
-      try library.assign(layout, to: displayID)
-      if let space { try library.assign(nil, to: space, on: displayID) }
+      try library.assign(layout, to: displayID, clearing: space)
     }
   }
 
   /// Changes whichever choice counts on the display now, so that the zones there do change.
   func switchLayoutInUse(to layout: LayoutID, on display: Display) -> Outcome {
-    save { () throws(LibraryError) in
+    let outcome = save { () throws(LibraryError) in
       if let space = spaceWithOwnLayout(on: display) {
         try library.assign(layout, to: space, on: display.id)
       } else {
         try library.assign(layout, to: display.id)
       }
     }
+    if outcome == .done { nameLayout(on: display) }
+    return outcome
+  }
+
+  /// Not on the display the open panel shows, as the panel shows the choice itself.
+  private func nameLayout(on display: Display) {
+    guard showsLayoutNames, panelDisplay?.id != display.id, let shown = layout(for: display) else {
+      return
+    }
+    onLayoutToName(display, shown)
   }
 
   /// Takes on the Spaces that displays have turned to since `earlier`.
@@ -115,7 +124,7 @@ extension Arranger {
     for (before, now) in turned {
       // Between two Spaces that use the display's layout there is no news to tell.
       let hasNews = showsLayoutNames && (ownLayout(on: before) ?? ownLayout(on: now)) != nil
-      onSpaceChange(now, hasNews ? layout(for: now) : nil)
+      onLayoutToName(now, hasNews ? layout(for: now) : nil)
     }
   }
 }

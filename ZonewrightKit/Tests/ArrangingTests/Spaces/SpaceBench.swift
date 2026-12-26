@@ -22,7 +22,7 @@ final class SpaceBench {
   let library = makeLibrary(Layout.starting)
   let desktop: SimulatedDesktop
   let arranger: Arranger
-  /// What was said of each change of Space: the display and the name to show, or none.
+  /// Each layout the arranger asked to name: the display and the name, or none.
   private(set) var announced: [String] = []
   private var following: Task<Void, Never>?
 
@@ -46,7 +46,7 @@ final class SpaceBench {
       ],
       focusedWindow: window)
     arranger = Arranger(desktop: desktop, library: library)
-    arranger.onSpaceChange = { [weak self] display, layout in
+    arranger.onLayoutToName = { [weak self] display, layout in
       self?.announced.append("\(display.id.rawValue): \(layout?.name ?? "-")")
     }
   }

@@ -226,14 +226,32 @@ struct SyncStateTests {
     #expect(desk.store.entries.keys.sorted() == ["other/1", "shortcut/fill"])
   }
 
-  @Test("a delete goes before what is new, as it makes room")
-  func sendsDeletesFirst() throws {
+  private func fillCloudWithScene() throws -> SceneID {
     let scene = try desk.library.addScene(named: String(repeating: "n", count: 600), windows: [])
     desk.sync.syncNow()
     cloud.deliver(among: desk.store)
     let size = try #require(cloud.values.values.first?.count)
     cloud.values["other/1"] = Data(count: 1_000_000 - size)
     cloud.deliver(among: desk.store)
+    return scene
+  }
+
+  @Test("a smaller edit makes room for a newer addition in the same sync")
+  func sendsSmallerEditsFirst() throws {
+    let scene = try fillCloudWithScene()
+
+    try desk.library.renameScene(scene, to: "A")
+    desk.folder.now += 1
+    try desk.library.saveShortcuts(["fill": .unbound])
+    desk.sync.syncNow()
+
+    #expect(desk.sync.state == .upToDate)
+    #expect(desk.store.entries["shortcut/fill"] != nil)
+  }
+
+  @Test("a delete goes before what is new, as it makes room")
+  func sendsDeletesFirst() throws {
+    let scene = try fillCloudWithScene()
 
     try desk.library.deleteScene(scene)
     desk.folder.now += 1

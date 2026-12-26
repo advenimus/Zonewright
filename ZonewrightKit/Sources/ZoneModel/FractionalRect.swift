@@ -17,7 +17,7 @@ public struct FractionalRect: Hashable, Sendable {
 
   /// Far below a point on any display, and far above the error of adding fractions such as 1/9. A
   /// start or a size below it is none, which also keeps out numbers too small to be saved.
-  private static let tolerance = 1e-9
+  static let tolerance = 1e-9
 
   private static func clamped(
     start: Double, length: Double

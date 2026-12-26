@@ -13,7 +13,7 @@ extension SettingRow {
     "spaceLayouts", "Use a different layout in each Space",
     keywords: ["desktop", "Mission Control"])
   public static let layoutNames = SettingRow(
-    "layoutNames", "Show the layout's name when the Space changes")
+    "layoutNames", "Show the layout's name when it changes", keywords: ["Space"])
 
   public static func layout(_ layout: Layout) -> SettingRow {
     SettingRow(

@@ -170,6 +170,20 @@ struct OpenSceneAppsTests {
     #expect(await bench.frame(of: bench.editorWindow) == bench.editorPlace)
   }
 
+  @Test("a running app whose hidden windows need access is not missing")
+  func leavesADeniedAppHidden() async throws {
+    let bench = try SceneBench()
+    let scene = try await bench.save()
+    try bench.library.setOpensMissingApps(true, for: scene)
+    bench.desktop.install(bench.mail)
+    bench.desktop.hide(bench.mailWindow)
+    bench.desktop.setAccess(.apps([bench.editor]))
+
+    #expect(await bench.restore(scene) == .needsAccess([bench.mail]))
+    #expect(bench.desktop.appsOpened.isEmpty)
+    #expect(await !bench.isShown(bench.mailWindow))
+  }
+
   @Test("asks for access to an app it opened and may not move")
   func asksForAnOpenedApp() async throws {
     let bench = try SceneBench()

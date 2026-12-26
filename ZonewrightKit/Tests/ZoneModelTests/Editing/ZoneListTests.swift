@@ -119,7 +119,7 @@ struct ZoneListTests {
 
   @Test(
     "a new number moves a zone in the order, and others move up or down",
-    arguments: [(1, "cab"), (2, "acb"), (3, "abc"), (0, "cab"), (9, "abc")])
+    arguments: [(1, "cab"), (2, "acb"), (3, "abc"), (0, "cab"), (9, "abc"), (Int.min, "cab")])
   func renumbers(number: Int, order: String) throws {
     var layout = try sample((0, 0, 0.3, 1), (0.3, 0, 0.3, 1), (0.6, 0, 0.3, 1))
     for (zone, name) in zip(layout.zones, ["a", "b", "c"]) {

@@ -7,15 +7,18 @@
 final class WindowObserver: Sendable {
   /// Called on the main thread.
   private let onWindow: @Sendable () -> Void
-  /// Set once, before the first call.
-  nonisolated(unsafe) private var observer: AXObserver?
+  @MainActor private var observer: AXObserver?
 
   init(onWindow: @escaping @Sendable () -> Void) {
     self.onWindow = onWindow
   }
 
-  /// This waits for the app, so call it on the app's queue. Keep this object until it is stopped.
-  func start(for app: pid_t) throws(AccessibilityFailure) {
+  struct Registration: Sendable {
+    fileprivate let observer: AXObserver
+  }
+
+  /// This waits for the app, so call it on the app's queue.
+  func register(for app: pid_t) throws(AccessibilityFailure) -> Registration {
     var made: AXObserver?
     let creation = AXObserverCreate(
       app,
@@ -29,8 +32,14 @@ final class WindowObserver: Sendable {
       made, AXUIElementCreateApplication(app), kAXWindowCreatedNotification as CFString,
       Unmanaged.passUnretained(self).toOpaque())
     if let failure = AccessibilityFailure(addition) { throw failure }
-    observer = made
-    CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(made), .commonModes)
+    return Registration(observer: made)
+  }
+
+  @MainActor
+  func start(_ registration: Registration) {
+    observer = registration.observer
+    let source = AXObserverGetRunLoopSource(registration.observer)
+    CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
   }
 
   @MainActor

@@ -37,7 +37,9 @@ extension Arranger {
 
   /// Runs a command on the display holding the focused window and the layout in use there.
   private func actOnFocusedLayout(_ action: (Display, Layout) -> Outcome) async -> Outcome {
-    await actOnFocusedWindow { window, snapshot in
+    // A turn to another Space is told of first, or that news would take this switch's name away.
+    await refreshDisplays()
+    return await actOnFocusedWindow { window, snapshot in
       guard let display = snapshot.displays.display(holding: window.frame) else {
         return .nothingToDo(.noSuchDisplay)
       }

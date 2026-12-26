@@ -102,6 +102,63 @@ final class WallpaperShelfTests {
     #expect(shelf.picture(for: side) == nil)
   }
 
+  @Test("returning to a cached wallpaper discards a late read of another Space")
+  func returnsToCachedWallpaper() async throws {
+    let original = file
+    await shelf.load(main, pixels: 700)
+    holdsReads = true
+    file = WallpaperFile(URL(filePath: "/pictures/two.heic"), home: .homeDirectory)
+    let late = Task { await shelf.load(main, pixels: 300) }
+    try await waitUntil { held.count == 1 }
+
+    file = original
+    await shelf.load(main, pixels: 700)
+    held[0].resume()
+    await late.value
+
+    #expect(width(main) == 800)
+    #expect(asked == [800, 400])
+  }
+
+  @Test("a disconnected display's old read cannot finish a new read after it returns")
+  func ignoresReadFromBeforeDisconnect() async throws {
+    holdsReads = true
+    let old = Task { await shelf.load(main, pixels: 700) }
+    try await waitUntil { held.count == 1 }
+    shelf.keep(only: [])
+    let current = Task { await shelf.load(main, pixels: 700) }
+    try await waitUntil { held.count == 2 }
+
+    held[0].resume()
+    await old.value
+    #expect(shelf.picture(for: main) == nil)
+
+    held[1].resume()
+    await current.value
+    #expect(width(main) == 800)
+  }
+
+  @Test("using a cached wallpaper keeps a larger read of the same file")
+  func keepsLargerRead() async throws {
+    await shelf.load(main, pixels: 300)
+    holdsReads = true
+    let larger = Task { await shelf.load(main, pixels: 700) }
+    try await waitUntil { held.count == 1 }
+
+    await shelf.load(main, pixels: 300)
+    held[0].resume()
+    await larger.value
+
+    #expect(width(main) == 800)
+    #expect(asked == [400, 800])
+  }
+
+  @Test("an oversized request is capped before converting to whole pixels")
+  func capsLargeSizes() async {
+    await shelf.load(main, pixels: .greatestFiniteMagnitude)
+    #expect(width(main) == 2400)
+  }
+
   @Test("a display without a picture to show is remembered as such")
   func remembersThatThereIsNone() async {
     let shelf = WallpaperShelf { _ in

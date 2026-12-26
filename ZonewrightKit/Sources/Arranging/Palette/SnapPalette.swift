@@ -62,7 +62,7 @@ public struct SnapPalette: Hashable, Sendable {
   func command(for choice: PaletteChoice) -> Command? {
     switch choice {
     case .zone(let number):
-      guard zonedArea.zones.indices.contains(number - 1) else { return nil }
+      guard number >= 1, number <= zonedArea.zones.count else { return nil }
       return .snap(window, [zonedArea.zones[number - 1].id], display)
     case .part(let part):
       return .snapToPart(window, part, display)
