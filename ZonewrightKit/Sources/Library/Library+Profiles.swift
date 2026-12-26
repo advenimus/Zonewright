@@ -28,13 +28,16 @@ extension Library {
     let name = name.asName
     guard !name.isEmpty else { throw .emptyName }
     let id = ProfileID(rawValue: UUID().uuidString)
-    var value = ProfileValue(name: name, displays: displays.map(\.rawValue).sorted())
-    if copyingLayoutsInUse {
-      for display in displays {
-        value.layouts[display.rawValue] = layout(for: display).id.rawValue.uuidString
+    try changeDisplayChoice { saved, stamp, records throws(LibraryError) in
+      var value = ProfileValue(name: name, displays: displays.map(\.rawValue).sorted())
+      if copyingLayoutsInUse {
+        let available = visibleLayouts(in: records)
+        let current = saved.activeProfile.value.layouts
+        for display in displays {
+          value.layouts[display.rawValue] =
+            available.layout(for: display, using: current).id.rawValue.uuidString
+        }
       }
-    }
-    try changeDisplays { saved, stamp throws(LibraryError) in
       try saved.keepBuiltInProfile(stamp)
       try saved.put(value, for: id, stamp)
     }
@@ -42,10 +45,15 @@ extension Library {
   }
 
   public func activate(_ id: ProfileID) throws(LibraryError) {
-    guard id != activeProfile else { return }
-    try changeDisplays { saved, stamp throws(LibraryError) in
+    _ = try activateIfNeeded(id)
+  }
+
+  package func activateIfNeeded(_ id: ProfileID) throws(LibraryError) -> Bool {
+    try changeDisplayChoice { saved, stamp, _ throws(LibraryError) in
+      guard id != saved.activeProfile.profile.id else { return false }
       _ = try saved.value(of: id)
       try saved.putActive(id, stamp)
+      return true
     }
   }
 

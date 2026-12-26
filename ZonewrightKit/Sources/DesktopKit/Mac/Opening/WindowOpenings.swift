@@ -75,6 +75,8 @@ final class WindowOpenings {
   }
 
   private func lookAtApps() {
+    // A launch notification may already be waiting when the watch ends.
+    guard !Task.isCancelled else { return }
     let running = NSWorkspace.shared.runningApplications.filter {
       $0.activationPolicy != .prohibited && $0 != .current && !$0.isTerminated
     }
@@ -130,16 +132,13 @@ final class WindowOpenings {
   }
 
   private func start(_ observer: WindowObserver, for identifier: pid_t) async {
-    let isStarted = await desktop.queues.run(for: identifier) {
-      do throws(AccessibilityFailure) {
-        try observer.start(for: identifier)
-        return true
-      } catch {
-        return false
-      }
+    let registration = await desktop.queues.run(for: identifier) {
+      try? observer.register(for: identifier)
     }
-    guard apps[identifier]?.observer === observer else { return observer.stop() }
-    if isStarted {
+    // The app or the watch may have ended during registration.
+    guard apps[identifier]?.observer === observer else { return }
+    if let registration {
+      observer.start(registration)
       // It may have opened some before it could tell of them.
       heardOfWindow(in: identifier)
     } else {

@@ -46,6 +46,18 @@ struct QuickCommandTests {
     #expect(try await bench.frame() == ScreenRect([1250, 30, 250, 900]))
   }
 
+  @Test("a command cancelled before its turn leaves the window for the next one")
+  func skipsACancelledMove() async throws {
+    let bench = try ZoneBench()
+    let move = Task { await bench.perform(.moveToZone(1, nil)) }
+    move.cancel()
+
+    #expect(await move.value == .nothingToDo(.cancelled))
+    #expect(bench.desktop.placementsAsked.isEmpty)
+    #expect(await bench.perform(.moveToZone(2, nil)) == .done)
+    #expect(try await bench.frame() == ScreenRect([500, 30, 500, 900]))
+  }
+
   @Test("commands given all at once still run in the order given")
   func keepsTheOrder() async throws {
     let bench = try ZoneBench(quirk: .movesLate)

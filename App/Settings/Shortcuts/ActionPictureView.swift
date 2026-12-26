@@ -72,7 +72,7 @@ struct ActionPictureView: View {
   /// A layout without the zone still says its number, which works in other layouts.
   @ViewBuilder private func zone(_ number: Int, on display: DisplayID?) -> some View {
     let zones = layout(on: display)?.zones ?? []
-    if zones.indices.contains(number - 1) {
+    if number >= 1, number <= zones.count {
       LayoutPicture(zones: zones, lit: .only([zones[number - 1].id]))
     } else {
       Rectangle().strokeBorder(PageGrey.quietZone, style: StrokeStyle(lineWidth: 1, dash: [3, 2]))

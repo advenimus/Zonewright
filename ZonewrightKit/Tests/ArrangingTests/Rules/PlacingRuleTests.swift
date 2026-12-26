@@ -22,6 +22,33 @@ struct PlacingRuleTests {
     #expect(await bench.frame(of: window) == (try ScreenRect(DragBench.openingPlace)))
   }
 
+  @Test("stopping while a window settles leaves it where its app opened it")
+  func stopsPlacingWhenTheWatchEnds() async throws {
+    let bench = try await DragBench.withNewWindows { try $0.placeBrowser(in: 1, on: $0.main) }
+    let reads = bench.desktop.frameReads
+    let window = try bench.openWindow(10)
+    try await bench.waitUntil { bench.desktop.frameReads > reads }
+
+    bench.stop()
+    try await bench.waitUntil { bench.desktop.openingListeners == 0 }
+    try await bench.waitForAnyPlacing()
+
+    #expect(await bench.frame(of: window) == (try ScreenRect(DragBench.openingPlace)))
+  }
+
+  @Test("a replacement rule only places windows that open after it starts")
+  func ignoresOpeningsFromThePreviousWatch() async throws {
+    let bench = try await DragBench.withNewWindows { try $0.placeBrowser(in: 1, on: $0.main) }
+    let earlier = try bench.openWindow(10)
+    try bench.arranger.library.deleteRule(for: DragBench.browser)
+    try bench.placeBrowser(in: 2, on: bench.main)
+    let later = try bench.openWindow(11)
+
+    try await bench.waitForFrame(of: later, [500, 30, 500, 900])
+    #expect(await bench.frame(of: earlier) == (try ScreenRect(DragBench.openingPlace)))
+    #expect(bench.desktop.placementsAsked.count == 1)
+  }
+
   @Test("keeps the gap and margin")
   func keepsTheSpacing() async throws {
     let bench = try await DragBench.withNewWindows {

@@ -49,10 +49,12 @@ extension Arranger {
 
   /// The person's choice stands until another set of displays is connected.
   func activateByHand(_ profile: ProfileID) -> Outcome {
+    let result = activate(profile)
+    guard result == .done else { return result }
     displayWatch.settling?.cancel()
     displayWatch.settling = nil
     remember(Set(displays.map(\.id)))
-    return activate(profile)
+    return .done
   }
 
   /// While profiles switch by themselves, the best fit of the others takes the place of one that was
@@ -72,10 +74,8 @@ extension Arranger {
   }
 
   private func activate(_ profile: ProfileID) -> Outcome {
-    let wasActive = library.activeProfile
     do {
-      try library.activate(profile)
-      if profile != wasActive { restoreScene(of: profile) }
+      if try library.activateIfNeeded(profile) { restoreScene(of: profile) }
       return .done
     } catch LibraryError.noSuchProfile {
       return .nothingToDo(.noSuchProfile)

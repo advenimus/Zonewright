@@ -29,13 +29,11 @@ extension Library {
   public func assign(
     _ id: LayoutID?, to space: SpaceID, on display: DisplayID
   ) throws(LibraryError) {
-    if let id, !layouts.contains(where: { $0.id == id }) { throw .noSuchLayout }
-    try changeDisplays { saved, stamp throws(LibraryError) in
-      var chosen = saved.spaceLayouts[space] ?? [:]
-      let layout = id?.rawValue.uuidString
-      guard chosen[display.rawValue] != layout else { return }
-      chosen[display.rawValue] = layout
-      try saved.put(spaceLayouts: chosen, for: space, stamp)
+    try changeDisplayChoice { saved, stamp, records throws(LibraryError) in
+      if let id, !visibleLayouts(in: records).contains(where: { $0.id == id }) {
+        throw .noSuchLayout
+      }
+      try saved.assign(id, to: space, on: display, stamp)
     }
   }
 }

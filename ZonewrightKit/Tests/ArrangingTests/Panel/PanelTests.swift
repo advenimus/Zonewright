@@ -59,6 +59,7 @@ struct PanelTests {
   func takesNumbers() async throws {
     await open()
     #expect(arranger.pressInPanel(.number(4), under: nil) == nil)
+    #expect(arranger.pressInPanel(.number(Int.min), under: nil) == nil)
     #expect(arranger.panel != nil)
 
     let choice = arranger.pressInPanel(.number(3), under: nil)
@@ -174,6 +175,17 @@ struct PanelTests {
     #expect(arranger.layoutTriedInPanel == nil)
     #expect(arranger.layout(for: bench.main) == .halves)
     #expect(arranger.layout(for: bench.left) == .threeColumns)
+  }
+
+  @Test("a layout chosen in the panel is not named, but one switched on another display is")
+  func namesOnlyWhatThePanelDoesNotShow() async throws {
+    await open()
+
+    #expect(try await run(take(.layout(Layout.halves.id))) == .done)
+    #expect(bench.announced.isEmpty)
+    #expect(await arranger.perform(.showLayout(Layout.halves.id, bench.left.id)) == .done)
+
+    #expect(bench.announced == ["left: Halves"])
   }
 
   @Test("where the Space has a layout of its own, a click changes that one")

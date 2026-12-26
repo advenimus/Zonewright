@@ -83,9 +83,13 @@ public final class Library {
     for listener in changeListeners { listener() }
   }
 
+  func visibleLayouts(in records: RecordList) -> [Layout] {
+    let saved = records.layouts
+    return saved.isEmpty ? startingLayouts : saved
+  }
+
   private func showFiles() {
-    let saved = layoutFile.records.layouts
-    layouts = saved.isEmpty ? startingLayouts : saved
+    layouts = visibleLayouts(in: layoutFile.records)
     shortcuts = layoutFile.records.shortcuts
     let active = displayFile.records.activeProfile
     profiles = displayFile.records.profiles.map(\.profile)
@@ -111,6 +115,16 @@ public final class Library {
 
   func changeDisplays<Result>(_ edit: Edit<Result>) throws(LibraryError) -> Result {
     try change(\.displayFile, edit)
+  }
+
+  // A display choice can refer to layouts or scenes another copy changed. Both files share the lock.
+  func changeDisplayChoice<Result>(
+    _ edit: (inout RecordList, Stamp, RecordList) throws(LibraryError) -> Result
+  ) throws(LibraryError) -> Result {
+    try changeDisplays { saved, stamp throws(LibraryError) in
+      if layoutFile.isWritable { layoutFile.loadUnderLock(now: stamp.modified) }
+      return try edit(&saved, stamp, layoutFile.records)
+    }
   }
 
   private func change<Result>(

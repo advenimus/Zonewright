@@ -81,7 +81,7 @@ enum PanelText {
 
   /// The shortcut for a zone where the window is, or for one of a named display.
   private static func zoneAction(_ number: Int, in model: PanelModel) -> WindowAction? {
-    guard WindowAction.zones.indices.contains(number - 1), let display = model.display else {
+    guard number >= 1, number <= WindowAction.zones.count, let display = model.display else {
       return nil
     }
     let holding = model.panel?.window.flatMap {

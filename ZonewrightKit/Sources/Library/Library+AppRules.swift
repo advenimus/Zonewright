@@ -17,9 +17,13 @@ extension Library {
 
   /// Takes the place of the app's earlier rule.
   public func save(_ rule: AppRule) throws(LibraryError) {
-    if case .place(let zone, _) = rule.action, self.zone(zone) == nil { throw .noSuchZone }
-    guard self.rule(for: rule.app) != rule else { return }
-    try changeLayouts { saved, stamp throws(LibraryError) in try saved.put(rule, stamp) }
+    try changeLayouts { saved, stamp throws(LibraryError) in
+      if case .place(let zone, _) = rule.action, saved.layouts.withZone(zone) == nil {
+        throw .noSuchZone
+      }
+      guard !saved.appRules.contains(rule) else { return }
+      try saved.put(rule, stamp)
+    }
   }
 
   public func deleteRule(for app: AppID) throws(LibraryError) {
@@ -48,7 +52,7 @@ extension Library {
   }
 
   public func layout(with zone: ZoneID) -> Layout? {
-    layouts.first { $0.zones.contains { $0.id == zone } }
+    layouts.withZone(zone)
   }
 
   /// Whether any rule or layout has a place for new windows.
@@ -64,10 +68,16 @@ extension Library {
   }
 
   public func setFillsEmptyZones(_ isOn: Bool, for id: LayoutID) throws(LibraryError) {
-    guard layouts.contains(where: { $0.id == id }) else { throw .noSuchLayout }
-    guard fillsEmptyZones(id) != isOn else { return }
     try changeLayouts { saved, stamp throws(LibraryError) in
+      guard saved.layouts.contains(where: { $0.id == id }) else { throw .noSuchLayout }
+      guard saved.autoFillLayouts.contains(id) != isOn else { return }
       try saved.put(autoFill: isOn, for: id, stamp)
     }
+  }
+}
+
+extension [Layout] {
+  fileprivate func withZone(_ zone: ZoneID) -> Layout? {
+    first { $0.zones.contains { $0.id == zone } }
   }
 }

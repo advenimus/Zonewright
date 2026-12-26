@@ -1,6 +1,7 @@
 import Arranging
 import DesktopKit
 import DesktopSimulation
+import Foundation
 import Library
 import Testing
 import ZoneModel
@@ -25,7 +26,7 @@ struct SceneBench {
   let desktop: SimulatedDesktop
   let arranger: Arranger
 
-  init(access: SimulatedAccess = .allApps) throws {
+  init(access: SimulatedAccess = .allApps, folder: URL = newLibraryFolder()) throws {
     editorPlace = try ScreenRect([100, 100, 800, 600])
     mailPlace = try ScreenRect([1600, 100, 600, 450])
     main = Display(
@@ -41,7 +42,7 @@ struct SceneBench {
         SimulatedWindow(id: mailWindow, app: mail, frame: mailPlace),
       ],
       focusedWindow: editorWindow)
-    library = makeLibrary([.threeColumns])
+    library = makeLibrary([.threeColumns], in: folder)
     arranger = Arranger(desktop: desktop, library: library, now: { [clock] in clock.now })
   }
 

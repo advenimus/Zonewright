@@ -149,6 +149,24 @@ extension SpaceLayoutTests {
     #expect(bench.library.ownLayout(of: bench.mail, on: bench.main.id) == Layout.halves)
   }
 
+  @Test(
+    "a choice for the whole display clears its Space in the same change", arguments: [false, true])
+  func switchesTheWholeDisplayOnce(alreadyAssigned: Bool) async throws {
+    let bench = try SpaceBench()
+    let display = bench.main.id
+    if alreadyAssigned { try bench.library.assign(Layout.mainAndSidebar.id, to: display) }
+    try bench.library.assign(Layout.halves.id, to: bench.mail, on: display)
+    var changes = 0
+    bench.library.onChange { changes += 1 }
+
+    #expect(
+      await bench.arranger.perform(.switchWholeDisplay(Layout.mainAndSidebar.id, display)) == .done)
+
+    #expect(changes == 1)
+    #expect(bench.library.layout(for: display) == .mainAndSidebar)
+    #expect(bench.library.ownLayout(of: bench.mail, on: display) == nil)
+  }
+
   @Test("a Space whose layout is deleted uses that of the display")
   func fallsBackWhenTheLayoutIsDeleted() async throws {
     let bench = try SpaceBench()

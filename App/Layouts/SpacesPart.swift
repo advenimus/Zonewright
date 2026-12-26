@@ -19,7 +19,6 @@ struct SpacesPart: View {
             ForEach(arranger.displays) {
               SpacesRow(arranger: arranger, display: $0, choose: choose)
             }
-            SwitchRow(row: .layoutNames, isOn: showsLayoutNames)
           }
         }
       }
@@ -41,15 +40,6 @@ struct SpacesPart: View {
           arranger.usesSpaceLayouts = isOn
         }
         Preferences().usesSpaceLayouts = isOn
-      })
-  }
-
-  private var showsLayoutNames: Binding<Bool> {
-    Binding(
-      get: { arranger.showsLayoutNames },
-      set: {
-        arranger.showsLayoutNames = $0
-        Preferences().showsLayoutNames = $0
       })
   }
 }

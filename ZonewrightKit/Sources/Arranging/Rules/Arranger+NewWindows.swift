@@ -26,7 +26,10 @@ extension Arranger {
     } else if newWindows.openings == nil {
       let windows = desktop.openedWindows
       newWindows.openings = Task { [weak self] in
-        for await window in windows { self?.windowOpened(window) }
+        for await window in windows {
+          guard !Task.isCancelled else { return }
+          self?.windowOpened(window)
+        }
       }
     }
   }
@@ -36,7 +39,8 @@ extension Arranger {
     if opened.isAppStarting || newWindows.starting[opened.app]?.settling != nil {
       waitForMoreWindows(than: opened.window, of: opened.app)
     } else {
-      Task { await placeNewWindow(opened.window, isAppStarting: false) }
+      newWindows.waiting[opened.window] = false
+      Task { await placeNewWindow(opened.window) }
     }
   }
 
@@ -55,24 +59,28 @@ extension Arranger {
       newWindows.starting[app] = .init(windows: open)
       for window in windows { newWindows.waiting[window] = nil }
       if let only = open.first, open.count == 1 {
-        await placeNewWindow(only, isAppStarting: true)
+        newWindows.waiting[only] = true
+        await placeNewWindow(only)
       }
     }
     newWindows.starting[app] = starting
   }
 
-  private func placeNewWindow(_ window: WindowID, isAppStarting: Bool) async {
-    newWindows.waiting[window] = isAppStarting
-    defer { newWindows.waiting[window] = nil }
+  private func placeNewWindow(_ window: WindowID) async {
+    guard let watch = newWindows.openings, let isAppStarting = newWindows.waiting[window] else {
+      return
+    }
+    defer { if !watch.isCancelled { newWindows.waiting[window] = nil } }
     guard await !isInHand(window) else { return }
     // Its app may still be moving it to where it had it last.
     await waitUntilStill(window)
+    guard !watch.isCancelled else { return }
     let unseen = await unseenWindows()
     let outcome = await turns.take {
       // The next turn may begin before this is heard of outside.
-      defer { self.newWindows.waiting[window] = nil }
+      defer { if !watch.isCancelled { self.newWindows.waiting[window] = nil } }
       let snapshot = await self.plannedSnapshot()
-      guard let window = snapshot.windows.first(where: { $0.id == window }),
+      guard !watch.isCancelled, let window = snapshot.windows.first(where: { $0.id == window }),
         self.isUntouched(window.id), !self.isInSceneBeingRestored(window.app),
         let frame = self.frame(
           forNew: window, in: snapshot, besides: unseen, isAppStarting: isAppStarting)

@@ -53,7 +53,7 @@ enum DiagnosticsText {
       "Default shortcuts use: \(preferences.defaultShortcutSet.rawValue)",
       "Switch profiles when displays change: \(word(preferences.switchesProfiles))",
       "Layout for each Space: \(word(preferences.usesSpaceLayouts))",
-      "Show the layout's name when the Space changes: \(word(preferences.showsLayoutNames))",
+      "Show the layout's name when it changes: \(word(preferences.showsLayoutNames))",
       "Tour seen: \(word(preferences.hasSeenTour))",
       "Profiles: \(library.profiles.count)",
       "Scenes: \(library.scenes.count)",

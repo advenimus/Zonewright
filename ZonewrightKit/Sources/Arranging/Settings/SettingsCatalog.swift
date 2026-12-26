@@ -34,13 +34,17 @@ public struct SettingsCatalog {
 
   public func rows(on page: WindowPage) -> [SettingRow] {
     switch page {
-    case .layouts: displays + arranger.library.layouts.map(SettingRow.layout) + spaces
+    case .layouts: layouts
     case .general: general
     case .snapping: snapping
     case .shortcuts: [.showsOnlySet] + shortcuts + [.defaultKeys, .resetKeys]
     case .automation: scenes + profiles + appRules + [.linkActions]
     case .about: about
     }
+  }
+
+  private var layouts: [SettingRow] {
+    displays + arranger.library.layouts.map(SettingRow.layout) + [.layoutNames] + spaces
   }
 
   private var displays: [SettingRow] {
@@ -50,7 +54,7 @@ public struct SettingsCatalog {
   private var spaces: [SettingRow] {
     guard arranger.canReadSpaces else { return [] }
     guard arranger.usesSpaceLayouts else { return [.spaceLayouts] }
-    return [.spaceLayouts, .layoutNames]
+    return [.spaceLayouts]
       + arranger.displays.flatMap { display in
         arranger.spaces(of: display).map { SettingRow.space($0, on: display, in: arranger) }
       }

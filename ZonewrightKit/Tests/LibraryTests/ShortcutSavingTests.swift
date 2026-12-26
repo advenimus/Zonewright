@@ -87,6 +87,22 @@ struct ShortcutSavingTests {
     #expect(try written().count == 2)
   }
 
+  @Test("a key code outside the macOS range is kept but never registered", arguments: [-1, 65536])
+  func skipsInvalidKeyCode(_ code: Int) throws {
+    let odd = """
+      {"id":"fill","kind":"shortcut","version":1,"modified":"2026-12-01T00:00:00.000Z",\
+      "device":"other","deleted":false,"value":{"keyCode":\(code),"modifiers":["command"]}}
+      """
+    try folder.write("{\"schema\":1,\"records\":[\(odd)]}", to: "library.json")
+    let library = folder.open()
+    let original = try #require(written().first)
+
+    #expect(library.shortcuts.isEmpty)
+    try library.saveShortcuts(["fill": .keys(keys)])
+    #expect(try written().first == original)
+    #expect(folder.open().shortcuts == ["fill": .keys(keys)])
+  }
+
   @Test("choosing for an action keeps a value of it that this build cannot read")
   func keepsWhatItCannotReadOfTheSameAction() throws {
     let odd = """

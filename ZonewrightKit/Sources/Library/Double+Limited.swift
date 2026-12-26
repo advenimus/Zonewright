@@ -1,5 +1,5 @@
 extension Double {
-  func limited(to range: ClosedRange<Double>) -> Double {
-    min(max(self, range.lowerBound), range.upperBound)
+  func limited(to range: ClosedRange<Double>, fallback: Double) -> Double {
+    isNaN ? fallback : min(max(self, range.lowerBound), range.upperBound)
   }
 }

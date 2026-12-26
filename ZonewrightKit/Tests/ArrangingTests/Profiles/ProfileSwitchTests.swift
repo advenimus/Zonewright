@@ -123,6 +123,21 @@ struct ProfileSwitchTests {
     #expect(docked.library.activeProfile == desk)
   }
 
+  @Test("a failed choice by hand leaves the automatic switch pending")
+  func stillSwitchesAfterAMissingChoice() async throws {
+    let bench = try ProfileBench()
+    defer { bench.stop() }
+    let desk = try bench.add("Desk", for: [bench.laptop, bench.monitor])
+    let gone = try bench.removed()
+    try await bench.start(with: [bench.laptop])
+
+    try await bench.change(to: [bench.laptop, bench.monitor])
+    #expect(await bench.arranger.perform(.activateProfile(gone)) == .nothingToDo(.noSuchProfile))
+    try await bench.settle()
+
+    #expect(bench.library.activeProfile == desk)
+  }
+
   @Test("not over a choice made while they were still settling")
   func keepsAChoiceMadeWhileSettling() async throws {
     let bench = try ProfileBench()

@@ -34,6 +34,20 @@ struct ProfileSceneTests {
     #expect(outcomes == [.done])
   }
 
+  @Test("is restored after another running copy switched away from this profile")
+  func followsSavedProfile() async throws {
+    let folder = newLibraryFolder()
+    let bench = try SceneBench(folder: folder)
+    let desk = try profile(bench, restoring: try await bench.save())
+    try bench.library.activate(desk)
+    try makeLibrary([.threeColumns], in: folder).activate(.default)
+    try bench.scatter()
+
+    #expect(await bench.arranger.perform(.activateProfile(desk)) == .done)
+
+    try await bench.waitUntil { await bench.frame(of: bench.editorWindow) == bench.editorPlace }
+  }
+
   @Test("is restored when the displays bring the profile")
   func isRestoredWhenTheDisplaysBringIt() async throws {
     let bench = try ProfileBench()

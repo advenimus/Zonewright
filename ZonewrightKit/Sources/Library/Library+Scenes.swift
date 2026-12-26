@@ -54,8 +54,8 @@ extension Library {
   }
 
   public func setScene(_ scene: SceneID?, for profile: ProfileID) throws(LibraryError) {
-    if let scene, self.scene(scene) == nil { throw .noSuchScene }
-    try changeDisplays { saved, stamp throws(LibraryError) in
+    try changeDisplayChoice { saved, stamp, records throws(LibraryError) in
+      if let scene { _ = try records.scene(scene) }
       _ = try saved.value(of: profile)
       try saved.put(scene: scene, for: profile, stamp)
     }

@@ -38,6 +38,113 @@ struct TwoCopiesTests {
     #expect(folder.open().layouts[1] == edited.renamed("One"))
   }
 
+  @Test(
+    "keep a new name and new zones when the other copy edits only one", arguments: [true, false])
+  func keepsUnrelatedEdits(zonesFirst: Bool) throws {
+    let (first, second) = (folder.open(), folder.open())
+    let original = Layout.halves
+    let edited = original.removingZone(original.zones[0].id)
+    let renamed = original.renamed("One")
+
+    try first.update(zonesFirst ? edited : renamed)
+    try second.update(zonesFirst ? renamed : edited)
+
+    #expect(second.layouts[1] == edited.renamed("One"))
+    #expect(folder.open().layouts == second.layouts)
+  }
+
+  @Test("refuse a new rule for a zone the other copy deleted")
+  func refusesRuleForDeletedZone() throws {
+    let (first, second) = (folder.open(), folder.open())
+    let rule = AppRule(
+      app: AppID(rawValue: "org.example.editor"), action: .place(Layout.halves.zones[0].id, desk))
+    try first.delete(Layout.halves.id)
+
+    #expect(throws: LibraryError.noSuchZone) { try second.save(rule) }
+
+    #expect(second.layouts == first.layouts)
+    #expect(folder.open().appRules.isEmpty)
+  }
+
+  @Test("refuse to fill empty zones on a layout the other copy deleted")
+  func refusesAutoFillForDeletedLayout() throws {
+    let (first, second) = (folder.open(), folder.open())
+    try first.delete(Layout.halves.id)
+
+    #expect(throws: LibraryError.noSuchLayout) {
+      try second.setFillsEmptyZones(true, for: Layout.halves.id)
+    }
+
+    #expect(second.layouts == first.layouts)
+    #expect(!folder.open().placesNewWindows)
+  }
+
+  @Test("activate a profile even when the other copy was the one that switched away")
+  func activatesAfterAnotherSwitch() throws {
+    let first = folder.open()
+    let profile = try first.addProfile(named: "Desk", for: [desk], copyingLayoutsInUse: false)
+    let second = folder.open()
+    try first.activate(profile)
+
+    try second.activate(.default)
+
+    #expect(folder.open().activeProfile == .default)
+  }
+
+  @Test("a new profile copies the display choices the other copy just saved")
+  func copiesLatestAssignments() throws {
+    let (first, second) = (folder.open(), folder.open())
+    try first.assign(Layout.halves.id, to: desk)
+    let profile = try second.addProfile(
+      named: "Desk", for: [desk, side], copyingLayoutsInUse: true)
+
+    try second.activate(profile)
+
+    #expect(second.layout(for: desk) == Layout.halves)
+    #expect(second.layout(for: side) == Layout.threeColumns)
+  }
+
+  @Test("a copied profile includes newly created layouts and the latest layout order")
+  func copiesNewLayouts() throws {
+    let (first, second) = (folder.open(), folder.open())
+    let added = try first.duplicate(Layout.halves.id)
+    try first.assign(added, to: desk)
+    try first.move(Layout.mainAndSidebar.id, to: 0)
+
+    let profile = try second.addProfile(
+      named: "Desk", for: [desk, side], copyingLayoutsInUse: true)
+    try second.activate(profile)
+
+    let saved = folder.open()
+    #expect(saved.layout(for: desk).id == added)
+    #expect(saved.layout(for: side) == Layout.mainAndSidebar)
+  }
+
+  @Test("a display or Space cannot choose a layout another copy has deleted")
+  func refusesDeletedAssignments() throws {
+    let (first, second, third) = (folder.open(), folder.open(), folder.open())
+    try first.delete(Layout.halves.id)
+    let space = SpaceID(rawValue: "mail")
+
+    #expect(throws: LibraryError.noSuchLayout) { try second.assign(Layout.halves.id, to: desk) }
+    #expect(throws: LibraryError.noSuchLayout) {
+      try third.assign(Layout.halves.id, to: space, on: desk)
+    }
+    #expect(!folder.open().hasLostLayout(for: desk))
+    #expect(!folder.open().hasLostLayout(of: space, on: desk))
+  }
+
+  @Test("a profile cannot choose a scene another copy has deleted")
+  func refusesDeletedScene() throws {
+    let first = folder.open()
+    let scene = try first.addScene(named: "Work", windows: [])
+    let second = folder.open()
+    try first.deleteScene(scene)
+
+    #expect(throws: LibraryError.noSuchScene) { try second.setScene(scene, for: .default) }
+    #expect(second.scene(scene) == nil)
+  }
+
   @Test("keep each other's choices for displays")
   func keepBothChoices() throws {
     let (first, second) = (folder.open(), folder.open())

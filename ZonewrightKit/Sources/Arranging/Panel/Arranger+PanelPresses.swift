@@ -28,7 +28,7 @@ extension Arranger {
     switch key {
     case .number(let number):
       let zones = zonesInPanel
-      guard zones.indices.contains(number - 1) else { return nil }
+      guard number >= 1, number <= zones.count else { return nil }
       return takeFromPanel(.zone(zones[number - 1].id), under: banner)
     case .arrow(let direction):
       moveInPanel(direction, rows: panelRows(under: banner))

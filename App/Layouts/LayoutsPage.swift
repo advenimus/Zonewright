@@ -4,8 +4,8 @@ import Library
 import SwiftUI
 import ZoneModel
 
-/// The displays with the layout each one uses, all layouts as cards, the templates, and the layouts of
-/// the Spaces.
+/// The displays with the layout each one uses, all layouts as cards and whether their names show, the
+/// templates, and the layouts of the Spaces.
 struct LayoutsPage: View {
   let model: EditorModel
   @Environment(WindowNavigation.self) private var navigation
@@ -29,6 +29,7 @@ struct LayoutsPage: View {
         }
         PagePart("Your layouts") {
           LayoutCards(model: model, display: display, edit: edit) { scroller.scrollTo($0.id) }
+          PageGroup { SwitchRow(row: .layoutNames, isOn: showsLayoutNames) }
         } trailing: {
           HStack(spacing: 6) {
             NewLayoutMenu(model: model, display: display) { showEditor() }
@@ -41,6 +42,15 @@ struct LayoutsPage: View {
     }
     // On appearing, and on each return to the window, as from Mission Control.
     .task(id: appearsActive) { await arranger.refreshDisplays() }
+  }
+
+  private var showsLayoutNames: Binding<Bool> {
+    Binding(
+      get: { arranger.showsLayoutNames },
+      set: {
+        arranger.showsLayoutNames = $0
+        Preferences().showsLayoutNames = $0
+      })
   }
 
   private func edit(_ layout: ZoneModel.Layout) {

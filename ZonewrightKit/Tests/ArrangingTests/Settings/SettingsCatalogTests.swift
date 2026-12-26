@@ -134,12 +134,13 @@ struct SettingsCatalogTests {
     bench.arranger.usesSpaceLayouts = false
 
     let hidden = [
-      "holdDelay", "tiling", "layoutNames", "space mail on main", "sync", "sync layouts",
-      "automaticUpdates", "projectPage",
+      "holdDelay", "tiling", "space mail on main", "sync", "sync layouts", "automaticUpdates",
+      "projectPage",
     ]
     let now = ids(catalog(sync: nil, hasUpdates: false, hasProjectPage: false))
     #expect(Set(now).isDisjoint(with: hidden))
     #expect(now.contains("spaceLayouts"))
+    #expect(now.contains("layoutNames"))
     #expect(now.contains("version"))
 
     let withSyncOff = ids(catalog(sync: SyncSettings(isOn: false)))

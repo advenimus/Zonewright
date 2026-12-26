@@ -35,7 +35,7 @@ struct RecordFile {
       Log.library.error("The library folder could not be locked: \(error, privacy: .private)")
     }
     defer { lock?.release() }
-    load(now: now)
+    loadUnderLock(now: now)
     add(start)
   }
 
@@ -47,7 +47,7 @@ struct RecordFile {
     guard isWritable else { throw .readOnly }
     let lock = try lockForChange()
     defer { lock.release() }
-    load(now: now)
+    loadUnderLock(now: now)
     guard isWritable else { throw .readOnly }
     var next = records
     let result = try edit(&next)
@@ -86,7 +86,7 @@ struct RecordFile {
   }
 
   /// Leaves the records as they are when there is nothing to read.
-  private mutating func load(now: Date) {
+  mutating func loadUnderLock(now: Date) {
     let data: Data
     do {
       data = try Data(contentsOf: url)

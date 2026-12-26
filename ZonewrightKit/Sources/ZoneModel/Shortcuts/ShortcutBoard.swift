@@ -85,7 +85,9 @@ public struct ShortcutBoard: Hashable, Sendable {
 
   /// The action that would have to give up a shortcut for this one to go back to its default.
   public func owner(ofDefaultFor name: String) -> String? {
-    defaults.keys(for: name).flatMap { owner(of: $0, besides: name) }
+    guard let keys = defaults.keys(for: name) else { return nil }
+    return owner(of: keys, besides: name)
+      ?? names.first { $0 != name && choices[$0]?.keys == keys }
   }
 
   /// The choices to save when the person records keys for an action. Whatever else had them loses
@@ -102,8 +104,9 @@ public struct ShortcutBoard: Hashable, Sendable {
 
   /// The choices to save to give an action its default again. A nil choice is taken away.
   public func changes(resetting name: String) -> [String: ShortcutChoice?] {
-    var changes: [String: ShortcutChoice?] = [name: ShortcutChoice?.none]
-    if let owner = owner(ofDefaultFor: name) { changes[owner] = .unbound }
-    return changes
+    guard let keys = defaults.keys(for: name) else { return [name: ShortcutChoice?.none] }
+    var reset = changes(recording: keys, for: name)
+    reset.updateValue(nil, forKey: name)
+    return reset
   }
 }
