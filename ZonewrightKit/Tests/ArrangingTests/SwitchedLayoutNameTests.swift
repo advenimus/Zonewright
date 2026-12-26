@@ -165,4 +165,31 @@ struct SwitchedLayoutNameTests {
 
     #expect(bench.announced == ["main: -", "main: Halves"])
   }
+
+  @Test("it stays named when the Space changes while the app in front is slow to answer")
+  func keepsTheNameWhileTheAppIsSlow() async throws {
+    let bench = try SpaceBench()
+    try await bench.start()
+    defer { bench.stop() }
+    let (readings, hasRead) = AsyncStream<Void>.makeStream()
+    let (releases, release) = AsyncStream<Void>.makeStream()
+    let (code, main) = (bench.code, bench.main.id)
+    bench.desktop.beforeNextFocusAnswer { [desktop = bench.desktop] in
+      // Holds back the reading that the news of the Space asks for, until the switch is done.
+      desktop.afterNextSnapshot {
+        hasRead.yield()
+        for await _ in releases { break }
+      }
+      desktop.show(code, on: main)
+      for await _ in readings { break }
+    }
+
+    #expect(await bench.arranger.perform(.cycleLayout) == .done)
+    release.yield()
+    // Events are handled one at a time, so the Space's is over once this one is.
+    bench.desktop.setAccess(.none)
+    try await bench.waitUntil { bench.arranger.access == Access.none }
+
+    #expect(bench.announced == ["main: -", "main: Halves"])
+  }
 }
